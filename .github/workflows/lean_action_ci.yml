@@ -1,10 +1,10 @@
 name: Build and check
 
-# Not yet run on GitHub: written with the repository, to be confirmed on the first push.
+# Manual only (Actions tab, "Run workflow").  It has never been run: a full build needs about 8 GB
+# of memory per compiler and up to 12 GB for CqCover/HCert.lean, which may be more than a hosted
+# runner has, and on a private repository it uses paid minutes.
 
 on:
-  push:
-  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -16,5 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
+        with:
+          build: false
       - name: Completeness check
         run: bash check.sh
