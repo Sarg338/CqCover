@@ -51,9 +51,17 @@ Requirements: [elan](https://github.com/leanprover/elan) (it installs the Lean v
 
 Expected last line: `RESULT: COMPLETE`.
 
-A full build of this project takes roughly 10 to 20 minutes on an 8-core machine. Most files take
+A full build of this project from scratch took 18 minutes with the default of 2 compilers at a time
+(8-core, 16-thread machine). Most files take
 20 to 30 seconds; `CqCover/HCert.lean` (five polynomial inequalities with up to 410 terms) takes
 about 6 minutes and 6.5 GB of RAM.
+
+Memory: on Windows every compiler process that imports Mathlib commits about 7 to 8 GB of virtual
+memory, and `HCert.lean` up to about 12 GB. `check.sh` therefore runs at most 2 compilers at a time
+(`CHECK_JOBS=n bash check.sh` changes that). With too many at once the build fails with
+`failed to read file ...olean` for prebuilt Mathlib files, and Windows records "low virtual memory
+condition" (System log, event 2004). That is the machine's commit limit (RAM plus page file), not a
+proof error: lower `CHECK_JOBS`, or enlarge the page file.
 
 To rebuild this project from scratch without deleting Mathlib, use `lake clean CqCover`. A bare
 `lake clean` also deletes the prebuilt Mathlib files.

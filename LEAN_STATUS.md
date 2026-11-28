@@ -54,6 +54,18 @@ later version of the Zenodo record):
   lie in two of them.
 - The final inequality of §9 is handled for all m ≥ 3 at once.
 
+## Verified from scratch (28 Nov 2026, tag v1.0)
+
+`lake clean CqCover` followed by one run of `bash check.sh` (2 compilers at a time): RESULT:
+COMPLETE, 49 files, 18 minutes. Three earlier from-scratch attempts the same morning failed with
+`failed to read file ...olean` for prebuilt Mathlib files. Cause, from the Windows System log
+(event 2004, "low virtual memory condition", at the times of the failures): each compiler commits
+7 to 8 GB when it loads Mathlib and `HCert.lean` up to about 12 GB, and with 4 or more at once the
+machine's commit limit (48 GB RAM + 4 GB page file, about 24 GB of it in use by other programs) was
+reached. Not a proof error; incremental builds never ran that many compilers at once. During the
+passing run the lowest free virtual memory was 10 GB and Windows logged no such event.
+A bare `lake clean` must not be used: it also deletes Mathlib's prebuilt files.
+
 ## Setup
 
 - Lean 4.36.0 through elan (`%USERPROFILE%\.elan\bin`), Mathlib v4.36.0 with its prebuilt cache

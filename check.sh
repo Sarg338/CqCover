@@ -13,8 +13,19 @@ if [ -f SPEC.sha256 ]; then
   if [ "$(sha256sum CqCover/Spec.lean | cut -d' ' -f1)" = "$(cut -d' ' -f1 SPEC.sha256)" ]; then echo "1. spec unchanged: ok"
   else echo "1. SPEC CHANGED since the audit"; fail=1; fi
 else echo "1. spec NOT LOCKED yet (no SPEC.sha256)"; fail=1; fi
-out=$(lake build 2>&1 | grep -v "module system")
-if echo "$out" | grep -q "Build completed successfully"; then echo "2. build: ok"; else echo "2. BUILD FAILED"; echo "$out" | tail -15; fail=1; fi
+# At most CHECK_JOBS compilers at a time (default 2).  On Windows every compiler that imports Mathlib
+# commits about 7 to 8 GB of virtual memory (CqCover/HCert.lean about 10 GB).  With more compilers
+# than the machine's commit limit allows, Lean reports "failed to read file ...olean" for prebuilt
+# Mathlib files and Windows logs "low virtual memory condition" (System log, event 2004): seen on
+# 28 Nov 2026 on a 48 GB machine with a 4 GB page file, with 4 and more compilers at once.
+# With memory to spare:  CHECK_JOBS=6 bash check.sh
+jobs=${CHECK_JOBS:-2}
+out=$(LEAN_NUM_THREADS=$jobs lake build 2>&1 | grep -v "module system")
+if echo "$out" | grep -q "Build completed successfully"; then echo "2. build: ok ($jobs jobs at a time)"
+else
+  echo "2. BUILD FAILED"; echo "$out" | grep "error" | cut -c1-240 | head -20; echo "$out" | tail -8; fail=1
+  if echo "$out" | grep -q "failed to read file"; then echo "   (\"failed to read file\" is the machine running out of virtual memory, not a proof error: lower CHECK_JOBS)"; fi
+fi
 # the files that the root file CqCover.lean imports, directly or through other files
 list=$(grep -oE "^import CqCover\.[A-Za-z0-9_]+" CqCover.lean | sed "s/import CqCover\.//" | tr "\n" " ")
 changed=1
