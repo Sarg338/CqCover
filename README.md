@@ -92,6 +92,12 @@ Conventions worth knowing before reading the proofs: `theta q j` is the number o
 j-dimensional space (the note's θ_(j−1)); the blocks of a cover are an indexed family, repetitions
 allowed; nothing is done in quotient spaces (the points of V/x are the lines of V through x).
 
+## Licence
+
+The Lean sources and scripts in this repository are released under the Apache License 2.0; see
+`LICENSE`. (The mathematical notes on Zenodo have their own licence, CC BY 4.0.) Mathlib, on which
+the proof depends, is also under Apache 2.0.
+
 ## How it was made
 
 The statements were written first and compiled; the proofs were then written file by file with an
