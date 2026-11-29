@@ -10,9 +10,11 @@ proof (with Mathlib) of
 For example C_2(8,5,2) = 79, C_3(8,5,2) = 769, C_2(11,7,2) = 279.
 
 The mathematics is the record "C_q(3m−1, 2m−1, 2) = q^(2m)+q^m+q²+q+1 for every m ≥ 3 and every q"
-on Zenodo, doi [10.5281/zenodo.24517782](https://doi.org/10.5281/zenodo.24517782). The Lean proof
-follows those notes; `docs/NOTE_CHANGES.md` lists every place where the formal proof is shorter,
-more general or more explicit than the written one. No error was found in the notes.
+on Zenodo, doi [10.5281/zenodo.24517781](https://doi.org/10.5281/zenodo.24517781) (this DOI stands
+for all versions of the record). The formalization was made from version 1.0 of its notes
+(doi 10.5281/zenodo.24517782), and no error was found in them. `docs/NOTE_CHANGES.md` lists the
+places where the formal proof is shorter, more general or more explicit than the written proofs of
+version 1.0; later versions of the record revise the written proofs to follow the Lean proofs.
 
 ## What is proved
 
@@ -65,6 +67,18 @@ proof error: lower `CHECK_JOBS`, or enlarge the page file.
 
 To rebuild this project from scratch without deleting Mathlib, use `lake clean CqCover`. A bare
 `lake clean` also deletes the prebuilt Mathlib files.
+
+## Record of the verification
+
+`docs/check_output_2026-11-28.txt` is the output of the from-scratch check of tag `v1.0`
+(`lake clean CqCover`, then `bash check.sh`, 28 November 2026, 18 minutes, `RESULT: COMPLETE`).
+The Lean files and `check.sh` have not changed since that tag; later commits touch documentation and
+the CI configuration only.
+
+Two things inside the verified files are older than this README and are left as they are, because
+changing them would mean a new verification: the header of `CqCover/Spec.lean` cites the DOI of
+version 1.0 of the record and says its hash is recorded in `LEAN_STATUS.md` (it is in `SPEC.sha256`),
+and the comments in the Lean files quote version 1.0 of the notes (its wording and section numbers).
 
 ## What the check does and does not establish
 

@@ -1,7 +1,12 @@
 # Lean 4 formalization of the family theorem: status
 
-Started 27 Nov 2026. Source being formalized: `../zenodo_family/lower_bounds/Cq_family_general_m.md`
-(the Theorem, Part 1 and the construction), then the notes that prove the hypothesis (H_m).
+Started 27 Nov 2026. Source being formalized: version 1.0 of the Zenodo record
+(doi 10.5281/zenodo.24517782): `Cq_family_general_m.md` (the Theorem, Part 1 and the construction),
+then the notes that prove the hypothesis (H_m).
+
+Since tag v1.0 (the verified state) only documentation has changed: `docs/NOTE_CHANGES.md` is now the
+corrected list published with version 1.1 of the record, `docs/check_output_2026-11-28.txt` is added,
+and this file and the README were brought up to date. No Lean file and not `check.sh`.
 
 ## Where it stands (28 Nov 2026, 00:40): COMPLETE, no hypothesis
 
@@ -10,7 +15,7 @@ Started 27 Nov 2026. Source being formalized: `../zenodo_family/lower_bounds/Cq_
     for every finite field K and every m ≥ 3:
     C_q(3m-1, 2m-1, 2) = q^(2m) + q^m + q^2 + q + 1      (q = |K|)
 
-`bash check.sh` ends with "RESULT: COMPLETE": specification unchanged (hash-locked after the user's
+`bash check.sh` ends with "RESULT: COMPLETE": specification unchanged (hash-locked after the author's
 audit on 27 Nov), build ok, 49 files in the proof (about 7,600 lines), no `sorry` / `axiom` /
 `native_decide`, and each of these depends only on `propext`, `Classical.choice`, `Quot.sound`:
 
@@ -25,7 +30,7 @@ audit on 27 Nov), build ok, 49 files in the proof (about 7,600 lines), no `sorry
 | `hypothesisH_three_of_three_le` | (H_3) for q ≥ 3 | `H3.lean`, `H3Aux.lean` |
 
 What this does and does not mean: the kernel of Lean has checked every step against the statements
-in `Spec.lean`, which the user read and approved. It has not been read by a mathematician, and the
+in `Spec.lean`, which the author read and approved. It has not been read by a mathematician, and the
 novelty of the result (literature check of 22 Nov) is a separate question that Lean does not touch.
 By-products that are also machine-checked: C_q(3m-2, 2m-2, 2) ≥ q^(2m)+q^m+q^3+q^2+1 for all m ≥ 3
 and q (for example C_2(10,6,2) ≥ 285 and C_2(7,4,2) ≥ 85).
@@ -38,8 +43,8 @@ Build note: `HCert.lean` (the five certified inequalities) takes about 6 minutes
 when it has to be rebuilt; it imports only Mathlib, so that happens only if it is edited itself.
 
 What was learned about the mathematics while formalizing Part 1 (the full list, row by row with
-the place in the note, is `docs/NOTE_CHANGES.md`; keep that file current, it is the input for a
-later version of the Zenodo record):
+the place in the note, is `docs/NOTE_CHANGES.md`; version 1.1 of the Zenodo record takes it into
+account):
 - No step of Part 1 was found wrong and no statement had to be changed.
 - The note takes a set of different blocks. The Lean proof takes an indexed family, repetitions
   allowed, and every lemma holds in that generality (Lemma 3(c), Lemma 7 and Lemma 8 are proved by
@@ -87,16 +92,17 @@ A bare `lake clean` must not be used: it also deletes Mathlib's prebuilt files.
 4. Index convention: `theta q j` = number of points of a `j`-dimensional space = the note's θ_(j-1).
 5. Nothing is done in quotient spaces: the points of V/x are the lines of V through x (`linesIn`).
 
-## Rules of the repository (adopted 27 Nov 2026, after the user's review tips)
+## Rules of the repository (adopted 27 Nov 2026)
 
 1. **The specification is one small file, `CqCover/Spec.lean`** (definitions and the three target
-   propositions, no proofs). It is audited by the user and then locked: its SHA-256 goes into
+   propositions, no proofs). It is audited by the author and then locked: its SHA-256 goes into
    `SPEC.sha256`, and `check.sh` fails if the file changes. A proof difficulty is never a reason to
    edit it.
 2. **`bash check.sh` decides what is proved.** It passes only with an unchanged spec, a clean build,
    no `sorry` / `admit` / `axiom` declaration / `native_decide` / `implemented_by` in any file the
-   root file `CqCover.lean` imports (directly or indirectly), and `#print axioms CqCover.familyTheorem`
-   (file `Audit.lean`) listing exactly `propext`, `Classical.choice`, `Quot.sound`. Files of later
+   root file `CqCover.lean` imports (directly or indirectly), and every `#print axioms` line of
+   `Audit.lean` (nine theorems, among them `familyTheorem`, `hypothesisHolds`, `familyCorollary` and
+   `C2_8_5_2`) listing exactly `propext`, `Classical.choice`, `Quot.sound`. Files of later
    stages are not scanned until they are added to `CqCover.lean`.
 3. **Stuck on Lean or broken mathematics?** A helper that cannot prove a statement reports the goal
    it is stuck on; it does not change the statement. Statements are written and compiled first, each
@@ -138,9 +144,11 @@ About 3,600 lines of Lean in these files.
 | m = 3, q ≥ 4 | ranges (a), (b), (c) of `Hm_all_m.md` at X = q^3; three polynomial inequalities in q | `H3Aux.lean`, `H3.lean` |
 | m = 3, q = 3 | same local estimates, range e ≥ 4 split into e = 4 (chord bound) and e ≥ 5; constant 240 | `H3.lean` |
 
-Possible later work (not needed for the result): a short README for readers of the Lean project;
-linter clean-up; removing the per-file `#print axioms` lines; publishing the sources with a new
-version of the Zenodo record (`docs/NOTE_CHANGES.md` lists what to change in the notes).
+Possible later work (not needed for the result), to be done together in one release with its own
+from-scratch check, because each item changes a verified file: bring the comments in the Lean files
+from version 1.0 of the notes to the current wording and section numbers; the two stale comments in
+`check.sh` ("the final theorem", "about 10 GB" for `HCert.lean`); a fallback for systems without
+`sha256sum`; linter clean-up; removing the per-file `#print axioms` lines.
 
 ## How to check what is really proved
 

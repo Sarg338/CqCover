@@ -1,0 +1,21 @@
+Output of the from-scratch check of the Lean project (tag v1.0), 28 November 2026.
+Commands: lake clean CqCover; bash check.sh   (Lean 4.36.0, Mathlib v4.36.0, Windows 11, 2 compilers at a time)
+
+start 08:42:33
+own build files after clean: 0
+1. spec unchanged: ok
+2. build: ok (2 jobs at a time)
+   files in the proof: 49
+3. no sorry / axiom / native_decide: ok
+4. axioms of familyTheorem: [propext,Classical.choice,Quot.sound]
+4. axioms of hypothesisHolds: [propext,Classical.choice,Quot.sound]
+4. axioms of familyCorollary: [propext,Classical.choice,Quot.sound]
+4. axioms of coveringNumber_8_5_eq_79: [propext,Classical.choice,Quot.sound]
+4. axioms of C2_8_5_2: [propext,Classical.choice,Quot.sound]
+4. axioms of hypothesisH_of_four_le: [propext,Classical.choice,Quot.sound]
+4. axioms of hypothesisH_two_three: [propext,Classical.choice,Quot.sound]
+4. axioms of hypothesisH_three_of_three_le: [propext,Classical.choice,Quot.sound]
+4. axioms of familyCorollary_of_four_le: [propext,Classical.choice,Quot.sound]
+RESULT: COMPLETE
+check exit=0
+end 09:00:34
